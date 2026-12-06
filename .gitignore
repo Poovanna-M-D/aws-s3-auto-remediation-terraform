@@ -1,0 +1,14 @@
+# Terraform state holds account details. Never commit it.
+terraform.tfstate
+terraform.tfstate.*
+*.tfstate
+*.tfstate.*
+
+# Local variable values (contains my email address)
+terraform.tfvars
+*.tfvars
+
+# Downloaded plugins and the built Lambda zip
+.terraform/
+build/
+crash.log
