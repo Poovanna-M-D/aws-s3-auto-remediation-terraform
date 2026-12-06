@@ -1,0 +1,2 @@
+# Copy this file to terraform.tfvars and put your own email address in it.
+alert_email = "you@example.com"
