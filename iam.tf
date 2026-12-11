@@ -1,3 +1,7 @@
+data "aws_kms_alias" "sns" {
+  name = "alias/aws/sns"
+}
+
 resource "aws_iam_role" "fixer" {
   name = "tf-fix-public-access-block-role"
 
@@ -32,6 +36,11 @@ resource "aws_iam_role_policy" "fix_and_notify" {
         Effect   = "Allow"
         Action   = "sns:Publish"
         Resource = aws_sns_topic.alerts.arn
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["kms:GenerateDataKey", "kms:Decrypt"]
+        Resource = data.aws_kms_alias.sns.target_key_arn
       }
     ]
   })
